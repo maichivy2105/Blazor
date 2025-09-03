@@ -1,0 +1,14 @@
+section.resume .resume-content {
+    width: 100%;
+    color: #6c757d;
+}
+h2 {
+    text-transform: uppercase;
+    font-size: calc(1.475rem + 2.7vw);
+    font-weight: 700;
+    line-height: 1.2;
+    color: #343a40;
+}
+.fa-ul>li {
+    position: relative;
+}

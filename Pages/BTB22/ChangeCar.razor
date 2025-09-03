@@ -1,0 +1,35 @@
+@page "/change-car-color"
+<PageTitle>Change Car Color</PageTitle>
+
+<h3>Change car color</h3>
+<div class="container">
+    <div class="row">
+        <div class="col-6">
+            <img src="products/@imgCar" alt="" class="img-fluid">
+        </div>
+        <div class="col-6">
+            <br>
+            @* dung vong lap de hien thi danh sach mau *@
+            @{
+                int index=0;
+            }
+            @foreach(string item in dsColor)    
+            {
+                @* code html cho 1 button *@
+                <button class="btn btn-light m-2" style="background-color: @dsColor[index]; color:rgba(238, 232, 232, 0.766)" @onclick="()=>ChangeColor(item)">@BtnLabels[index]</button>
+                index++;
+            }
+        </div>
+    </div>
+</div>
+
+@code{
+    @* danh sach cac mau tuong ung -> chay vong lap de hien thi cac button *@
+    private List<string> dsColor=new List<string>(){"red","silver","black","steel"};
+    private List<string> BtnLabels=new(){"Red color","Silver color","Black color","Steel color"};
+    private string imgCar="red-car.jpg";
+    private void ChangeColor(string color)
+    {
+        imgCar=color+"-car.jpg";
+    }
+}

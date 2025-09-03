@@ -1,0 +1,37 @@
+.resume {
+    align-items: center;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    padding-bottom: 5rem;
+}
+
+h2 {
+    text-transform: uppercase;
+    font-size: calc(1.475rem + 2.7vw);
+    font-weight: 700;
+    line-height: 1.2;
+    color: #343a40;
+}
+
+.text-primary {
+    color: rgba(191, 93, 56, 1) !important;
+}
+
+h3 {
+    text-transform: uppercase;
+    font-size: calc(1.325rem + 0.9vw);
+    font-weight: 700;
+    line-height: 1.2;
+    color: #343a40;
+}
+
+.subheading {
+    text-transform: uppercase;
+    font-weight: 500;
+    font-size: 1.5rem;
+    color: #6c757d;
+}
+p{
+    margin-top: 0;
+    color: #6c757d;
+}

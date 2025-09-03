@@ -1,0 +1,33 @@
+@page "/DanhSachXe"
+<div class="container">
+    <div class="row">
+        @foreach (CarVM item in cars)
+        {
+            <Xe caritem="@item" ThemXee="@ThemXe"/>
+        }
+    </div>
+    <h3>Cart</h3>
+    <div class="col">
+        @foreach(CarVM item in cart)
+        {
+            <p>@item.CarName - @item.CarPrice</p>
+        }
+    </div>
+</div>
+
+
+@code {
+    List<CarVM> cars = new List<CarVM>
+{
+new CarVM {CarId=1,CarName="Mercedes",CarPrice=150000,ImageUrl="products/black-car.jpg"},
+new CarVM {CarId=1,CarName="BMW",CarPrice=540000,ImageUrl="products/red-car.jpg"},
+new CarVM {CarId=1,CarName="Audi",CarPrice=240000,ImageUrl="products/silver-car.jpg"},
+new CarVM {CarId=1,CarName="Porsche",CarPrice=650000,ImageUrl="products/steel-car.jpg"}
+};
+    List<CarVM> cart=new List<CarVM>();
+
+    public void ThemXe(CarVM car)
+    {
+        cart.Add(car);
+    }
+}

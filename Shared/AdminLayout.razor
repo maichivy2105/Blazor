@@ -1,0 +1,42 @@
+@inherits LayoutComponentBase
+
+<div class="d-flex">
+    @* sidebar *@
+    <div class="sidebar d-flex flex-column align-items-center p-0">
+        <img src="img/images.jpg" class="avatar mb-3" alt="avatar">
+        <nav class="">
+            <ul class="gap-2">
+                <li class="nav-item">
+                    <NavLink activeClass="active" Match="NavLinkMatch.Prefix" class="nav-link" href="/about">ABOUT
+                    </NavLink>
+                </li>
+                <li class="nav-item">
+                    <NavLink activeClass="active" Match="NavLinkMatch.Prefix" class="nav-link" href="/experience">
+                        EXPERIENCE</NavLink>
+                </li>
+                <li class="nav-item">
+                    <NavLink activeClass="active" Match="NavLinkMatch.Prefix" class="nav-link" href="/education">
+                        EDUCATION</NavLink>
+                </li>
+                <li class="nav-item">
+                    <NavLink activeClass="active" Match="NavLinkMatch.Prefix" class="nav-link" href="/skills">SKILLS
+                    </NavLink>
+                </li>
+                <li class="nav-item">
+                    <NavLink activeClass="active" Match="NavLinkMatch.Prefix" class="nav-link" href="/interests">
+                        INTERESTS</NavLink>
+                </li>
+                <li class="nav-item">
+                    <NavLink activeClass="active" Match="NavLinkMatch.Prefix" class="nav-link" href="/awards">AWARDS
+                    </NavLink>
+                </li>
+            </ul>
+        </nav>
+    </div>
+    @* content *@
+    <div class="content flex-grow-1 p-5">
+        @Body
+
+    </div>
+
+</div>

@@ -1,0 +1,18 @@
+<div>
+    <h1>So hien tai la: @Number</h1>
+
+
+</div>
+
+@code{
+    public int Number {get;set;}=1;
+    public void Tang()
+    {
+        Console.WriteLine("Tang so");
+        Console.WriteLine("So hien tai la:  "+Number);
+
+        Number++;
+        StateHasChanged();//Cap nhat lai giao dien
+        //vi khi goi ham con tu cha qua @ref, blazor khong biet co thay doi gia tri trong component con nen can goi ham nay de cap nhat lai giao dien
+    }
+}

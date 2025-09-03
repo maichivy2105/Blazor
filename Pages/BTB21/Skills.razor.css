@@ -1,0 +1,29 @@
+section.resume .resume-content{
+    width: 100%;
+}
+h2{
+    text-transform: uppercase;
+    font-size: calc(1.475rem + 2.7vw);
+    font-weight: 700;
+    line-height: 1.2;
+    color: #343a40;
+}
+.subheading{
+    text-transform: uppercase;
+    font-weight: 500;
+    font-size: 1.5rem;
+    color: #6c757d;
+}
+.icons{
+    font-size: 3rem;
+    color: #6c757d;
+}
+ul{
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+.fa-ul>li{
+    position: relative;
+    list-style: none;
+    color: #6c757d;
+}

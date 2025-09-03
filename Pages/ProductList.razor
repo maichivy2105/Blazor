@@ -1,0 +1,49 @@
+@page "/product-list"
+@*  ds nhiều sản phẩm *@
+@*
+COMPONENT PARAMETERS
+- truyen du lieu tu cha xuong con
+
+
+
+
+YEU CAU: viet page hien thi cau xin chao, thong tin ten cua ban (conponent con nhan parameter string fullname tu cha truyen xuong)
+ *@
+<div class="container">
+    <div class="row">
+        @foreach (ProductVM item in products)
+        {
+            @* @item: la moi phan tu cua products *@
+            <ProductCart item="@item" AddToCartt="@AddToCart"></ProductCart>
+        }
+        @* DANH SACH GIO HANG *@
+        <h3>Giỏ hàng</h3>
+        <div class="col">
+            @foreach (ProductVM item in cart)
+            {
+                <p>@item.Name - @item.Price</p>
+            }
+        </div>
+    </div>
+
+
+</div>
+
+@code{
+   
+    List<ProductVM> products = new List<ProductVM>
+    {
+        new ProductVM { Name = "Product 1", Description = "Description 1", Price = 10.99m, ImageUrl = "products/black-car.jpg" },
+        new ProductVM { Name = "Product 2", Description = "Description 2", Price = 12.99m, ImageUrl = "https://via.placeholder.com/150" },
+        new ProductVM { Name = "Product 3", Description = "Description 3", Price = 15.99m, ImageUrl = "https://via.placeholder.com/150" }
+    };
+    List<ProductVM> cart = new List<ProductVM>();
+
+    private void AddToCart(ProductVM product)
+    {
+        cart.Add(product);
+    }
+    
+
+
+}

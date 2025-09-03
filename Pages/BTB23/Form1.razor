@@ -1,0 +1,70 @@
+@page "/form1"
+<div class="container">
+    <div class="row">
+        <div class="col-6">
+            <h3>Customer Contact Form</h3>
+            <EditForm Model="@contact" OnValidSubmit="@HandleValidSubmit">
+                <DataAnnotationsValidator />
+
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <InputText class="form-control"  placeholder="Enter your full name" @bind-Value="contact.FullName" />
+                    <ValidationMessage For="@(() => contact.FullName)" />
+                </div>
+
+                <div class="form-group">
+                    <label>Email *</label>
+                    <InputText type="email" class="form-control"  placeholder="Enter your email" @bind-Value="contact.Email" />
+                    <ValidationMessage For="@(() => contact.Email)" />
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <InputText class="form-control"  placeholder="Enter your phone number" @bind-Value="contact.Phone" />
+                    <ValidationMessage For="@(() => contact.Phone)" />
+                </div>
+
+                <div class="form-group">
+                    <label>Address</label>
+                    <InputText class="form-control"  placeholder="Enter your address" @bind-Value="contact.Address" />
+                </div>
+
+                <div class="form-group">
+                    <label>Message *</label>
+                    <InputTextArea class="form-control"  placeholder="Enter your message"  @bind-Value="contact.Message" />
+                    <ValidationMessage For="@(() => contact.Message)" />
+                </div>
+
+                <div class="form-group">
+                    <label>Select Service *</label>
+                    <InputSelect class="form-control"  @bind-Value="contact.Service">
+                        <option value="">Choose...</option>
+                        <option value="consulting">Consulting</option>
+                        <option value="support">Support</option>
+                        <option value="development">Development</option>
+                    </InputSelect>
+                    <ValidationMessage For="@(() => contact.Service)" />
+                </div>
+
+                <div class="form-group">
+                    <InputCheckbox @bind-Value="contact.TermsAccepted" />
+                    <label> I agree to the terms and conditions</label>
+                    <ValidationMessage For="@(() => contact.TermsAccepted)" />
+                </div>
+                <div class="mb-3">
+                <button type="submit" class="btn btn-primary">Submit</button>
+                </div>
+            </EditForm>
+        </div>
+    </div>
+</div>
+
+@code {
+    private ContactModel contact = new ContactModel();
+
+    private void HandleValidSubmit()
+    {
+        // Ở đây bạn có thể lưu vào DB hoặc gửi API
+        Console.WriteLine("Form submitted successfully!");
+    }
+}

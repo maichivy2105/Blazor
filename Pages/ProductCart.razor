@@ -1,0 +1,30 @@
+<div class="col-3">
+    <div class="card">
+        <img class="card-img-top" src="@item.ImageUrl" alt="..." />
+        <div class="card-body">
+            <h5 class="card-title">@item.Name</h5>
+            <p class="card-text">@item.Description</p>
+            <p class="card-text">@item.Price</p>
+            @* khi bam ni thi ds cart thay doi *@
+            <button class="btn btn-primary"
+            @onclick="AddSP">
+                Add to Cart
+            </button>
+        </div>
+    </div>
+</div>
+@code {
+    [Parameter]
+    public ProductVM item { get; set; } = new ProductVM();
+
+    [Parameter]
+    public EventCallback<ProductVM> AddToCartt{get;set;}
+
+    void AddSP()
+    {
+        AddToCartt.InvokeAsync(item);
+    }
+}
+
+@* COMPONENT Con nhan vao parameter la fuction tu cha va goi lai khi thuc hien si kien onclick
+-EventCallback<T>: kieu du lieu function co tham so truyen vao la T *@

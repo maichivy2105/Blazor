@@ -1,0 +1,12 @@
+
+@ChildContent
+<div>
+    @* hien thi ten duoc truyen tu cha cuong *@
+    @fullName
+</div>
+@code{
+    [Parameter]
+    public string fullName{get;set;}
+    [Parameter]
+    public RenderFragment ChildContent{get;set;}
+}

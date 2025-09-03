@@ -1,0 +1,49 @@
+section .resume {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    padding-bottom: 5rem;
+    max-width: 100rem;
+    box-sizing: border-box;
+}
+
+h2 {
+    text-transform: uppercase;
+    font-size: calc(1.475rem + 2.7vw);
+    margin-top: 0;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #343a40;
+    display: block;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+section .resume .resume-content {
+    width: 100%;
+}
+
+h3 {
+    text-transform: uppercase;
+    font-size: calc(1.325rem + 0.9vw);
+    font-weight: 700;
+    line-height: 1.2;
+    color: #343a40;
+}
+
+.text-primary {
+    color: rgba(191, 93, 56, 1) !important;
+}
+
+.subheading {
+    color: #6c757d;
+    text-transform: uppercase;
+    font-weight: 500;
+    font-size: 1.5rem;
+}
+p{
+    margin-top: 0;
+    margin-bottom: 1rem;
+    color: #6c757d;
+}
