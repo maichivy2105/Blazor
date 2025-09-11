@@ -1,0 +1,113 @@
+@page "/wallet"
+
+<div class="container mt-5">
+    <div class="card text-center">
+        <div class="card-body">
+            <h4>Total balance</h4>
+            <h2 class="text-success">$@Balance.ToString()</h2>
+
+            <button class="btn btn-success"
+                    @onclick='() => ShowModal("Deposit")'
+                    data-bs-toggle="modal" data-bs-target="#walletModal">Deposit</button>
+
+            <button class="btn btn-danger"
+                    @onclick='() => ShowModal("Withdraw")'
+                    data-bs-toggle="modal" data-bs-target="#walletModal">Withdraw</button>
+        </div>
+    </div>
+
+    <h4 class="mt-4">Transaction History</h4>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Type</th>
+                <th>Amount</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var t in Transactions.OrderByDescending(x => x.Date))
+            {
+                <tr class="@((t.Type=="Deposit")?"table-success":"table-danger")">
+                    <td>@t.Type</td>
+                    <td>@t.Amount</td>
+                    <td>@t.Date</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<div class="modal fade" id="walletModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">@CurrentAction Money</h5>
+            </div>
+            <div class="modal-body">
+                <input type="number" class="form-control" @bind="Amount" placeholder="Enter amount" />
+                @if (Notification != null)
+                {
+                    <p class="text-danger mt-2">@Notification</p>
+                }
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button class="btn btn-primary" @onclick="SubmitTransaction">OK</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    decimal Balance = 0;
+
+    public class Transaction
+    {
+        public string Type { get; set; }
+        public decimal Amount { get; set; }
+        public DateTime Date { get; set; }
+    }
+
+    List<Transaction> Transactions = new List<Transaction>();
+
+    string CurrentAction = "";
+    decimal Amount = 0;
+    string Notification=null;
+
+    void ShowModal(string action)
+    {
+        CurrentAction = action;
+        Amount = 0;
+    }
+
+    void SubmitTransaction()
+    {
+
+        if (Amount <= 0)
+        {
+           Notification="Please enter a valid amount.";
+            return;
+        }
+
+        if (CurrentAction == "Deposit")
+        {
+            Balance += Amount;
+            Transactions.Add(new Transaction { Type = "Deposit", Amount = Amount, Date = DateTime.Now });
+        }
+        else if (CurrentAction == "Withdraw")
+        {
+            if (Amount > Balance)
+            {
+               Notification= "Not enough balance!";
+                return;
+            }
+
+            Balance -= Amount;
+            Transactions.Add(new Transaction { Type = "Withdraw", Amount = Amount, Date = DateTime.Now });
+        }
+        Amount = 0;
+
+        StateHasChanged();
+    }
+}
